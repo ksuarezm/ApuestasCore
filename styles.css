@@ -1,0 +1,204 @@
+:root {
+  --bg: #0f1320;
+  --bg-card: #1a2032;
+  --bg-soft: #232b42;
+  --accent: #ffb703;
+  --accent-2: #4cc9f0;
+  --good: #2ecc71;
+  --bad: #e74c3c;
+  --text: #e9edf5;
+  --muted: #97a0b8;
+  --border: #2c3650;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at top, #182038, var(--bg));
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.topbar { text-align: center; padding: 24px 16px 8px; }
+.topbar h1 { margin: 0; font-size: 1.9rem; }
+.subtitle { color: var(--muted); margin: 6px 0 0; }
+
+/* ===== Layout ===== */
+.layout {
+  max-width: 1040px;
+  margin: 20px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 20px;
+}
+@media (max-width: 780px) { .layout { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card h2 { margin-top: 0; }
+.card h3 { margin-bottom: 8px; color: var(--accent-2); }
+
+/* ===== Inputs / botones ===== */
+label { display: block; margin-bottom: 12px; font-size: 0.9rem; color: var(--muted); }
+input, textarea, select, button { font: inherit; }
+input[type="text"], input[type="number"], select {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+}
+input:focus, select:focus { outline: none; border-color: var(--accent-2); }
+
+button {
+  cursor: pointer; border: none; border-radius: 10px;
+  padding: 10px 16px; background: var(--accent); color: #1a1a1a;
+  font-weight: 700; transition: transform .05s ease, filter .15s ease;
+}
+button:hover { filter: brightness(1.08); }
+button:active { transform: translateY(1px); }
+button.danger { background: var(--bad); color: #fff; }
+button.ghost { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
+button.small { padding: 6px 10px; font-size: 0.82rem; }
+button.full { width: 100%; margin-top: 10px; }
+.opt { color: var(--muted); font-weight: 400; font-size: 0.78em; }
+
+.row { display: flex; gap: 8px; }
+.row.gap { gap: 12px; }
+.row input { margin-top: 0; }
+.grow { flex: 1; }
+.hint { color: var(--muted); font-size: 0.82rem; }
+.error { color: var(--bad); font-size: 0.85rem; margin: 6px 0 0; }
+.empty { color: var(--muted); font-style: italic; }
+
+/* ===== Overlay de setup ===== */
+.overlay {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(8, 11, 20, 0.85); z-index: 50;
+}
+.overlay-card {
+  max-width: 560px; background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 26px;
+}
+.overlay-card h2 { margin-top: 0; }
+.steps { padding-left: 20px; line-height: 1.6; }
+.steps code, .overlay-card code {
+  background: var(--bg-soft); padding: 1px 6px; border-radius: 6px; font-size: 0.85em;
+}
+a { color: var(--accent-2); }
+
+/* ===== Gate (crear/unirse) ===== */
+.gate { display: flex; justify-content: center; padding: 30px 16px; }
+.gate-card { max-width: 420px; width: 100%; }
+
+/* ===== Sala ===== */
+.sala-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.sala-head h2 { margin: 0; }
+#sala-codigo { color: var(--accent); }
+.sala-acciones { display: flex; gap: 8px; }
+
+.bote-box {
+  display: flex; justify-content: space-between; align-items: center;
+  background: linear-gradient(90deg, #2a2140, #1f2a44);
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; margin: 16px 0;
+}
+.bote-box strong { color: var(--accent); font-size: 1.3rem; white-space: nowrap; }
+.bote-label { display: flex; flex-direction: column; gap: 2px; }
+.bote-label small { color: var(--muted); font-size: 0.72rem; line-height: 1.3; }
+
+/* ===== Lista miembros ===== */
+.lista { list-style: none; padding: 0; margin: 12px 0; }
+.lista li {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 10px; background: var(--bg-soft); border-radius: 10px; margin-bottom: 6px;
+}
+.ranking { list-style: decimal; padding-left: 28px; margin: 8px 0 0; }
+.ranking li {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 10px; background: var(--bg-soft); border-radius: 10px; margin-bottom: 6px;
+}
+.gan { font-weight: 700; }
+.gan.pos { color: var(--good); }
+.gan.neg { color: var(--bad); }
+.gan.cero { color: var(--muted); }
+
+.historial { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.historial li { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.historial .empty { background: none; border: none; padding: 0; }
+.hist-top { font-size: 0.95rem; }
+.hist-mid { color: var(--muted); font-size: 0.82rem; margin: 3px 0; }
+.hist-bot { font-size: 0.85rem; }
+
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
+.dot.on { background: var(--good); box-shadow: 0 0 6px var(--good); }
+.dot.off { background: var(--muted); }
+
+/* ===== Partidos ===== */
+.lista-partidos { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+.partido {
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px;
+}
+.partido.cerrada { opacity: 0.88; }
+.partido-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.partido-head h4 { margin: 0; }
+.vs { color: var(--muted); font-weight: 400; font-size: 0.85em; }
+.partido-info { color: var(--muted); font-size: 0.82rem; margin: 4px 0 2px; }
+.fondo-info { font-size: 0.9rem; margin: 2px 0 10px; }
+.fondo-info strong { color: var(--accent); }
+
+.badge {
+  font-size: 0.72rem; padding: 3px 9px; border-radius: 999px;
+  background: var(--accent-2); color: #07263a; font-weight: 700; white-space: nowrap;
+}
+.badge.cerrada { background: var(--good); color: #053d20; }
+.badge.enjuego { background: #e74c3c; color: #fff; }
+.partido.enjuego { border-color: #e74c3c55; }
+
+.predicciones { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.pred-chip {
+  font-size: 0.8rem; padding: 4px 10px; border-radius: 999px;
+  background: var(--bg-card); border: 1px solid var(--border);
+}
+.pred-chip.pendiente { opacity: 0.55; }
+.pred-chip.ganador { border-color: var(--good); box-shadow: 0 0 0 1px var(--good) inset; }
+.pred-chip strong { color: var(--text); }
+
+.form-pred, .form-cierre {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--border);
+}
+.form-pred-label { font-size: 0.85rem; color: var(--muted); }
+.form-pred .score, .form-cierre .score { width: 60px; margin-top: 0; text-align: center; }
+.guion { color: var(--muted); font-weight: 700; }
+
+.form-editar {
+  display: flex; flex-direction: column; gap: 8px;
+  margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--border);
+}
+.form-editar input, .form-editar select { margin-top: 0; }
+.form-editar .row.gap { gap: 8px; }
+
+.liquidacion {
+  margin: 10px 0; padding: 10px 12px; border-radius: 10px;
+  background: var(--bg-card); border: 1px solid var(--border); font-size: 0.92rem;
+}
+.liquidacion strong { color: var(--accent); }
+
+.partido-acciones { margin-top: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.candado { display: inline-flex; align-items: center; }
+
+.footer { text-align: center; padding: 24px 16px 40px; color: var(--muted); }
+.footer p { font-size: 0.8rem; margin: 0; }

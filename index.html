@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚽ Apuestas Mundial 2026</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>⚽ Apuestas Mundial 2026</h1>
+    <p class="subtitle">Predice el marcador con tus amigos · en tiempo real</p>
+  </header>
+
+  <!-- ===== Overlay: falta configurar Firebase ===== -->
+  <section id="setup-overlay" class="overlay" hidden>
+    <div class="overlay-card">
+      <h2>🔧 Falta configurar Firebase</h2>
+      <p>Para que todos vean los marcadores <strong>en tiempo real desde sus teléfonos</strong>,
+         esta app usa Firebase Realtime Database (gratis). Configúralo una sola vez:</p>
+      <ol class="steps">
+        <li>Entra a <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> y crea un proyecto.</li>
+        <li>Menú izquierdo → <strong>Realtime Database</strong> → <em>Crear base de datos</em> → modo de prueba.</li>
+        <li>⚙ Configuración del proyecto → <strong>Tus apps</strong> → icono Web <code>&lt;/&gt;</code> → copia el objeto <code>firebaseConfig</code>.</li>
+        <li>Pega esos valores en el archivo <code>firebase-config.js</code> y recarga.</li>
+      </ol>
+      <p class="hint">Para que tus amigos se conecten, la página debe estar publicada en una URL
+        (Firebase Hosting, GitHub Pages o Netlify). Abrirla como archivo local solo te sirve a ti.</p>
+    </div>
+  </section>
+
+  <!-- ===== Pantalla: crear / unirse a sala ===== -->
+  <section id="gate" class="gate" hidden>
+    <div class="card gate-card">
+      <h2>👋 Entra a una sala</h2>
+      <p class="hint">Comparte el código de sala con tus amigos para que apuesten juntos.</p>
+      <label>Tu nombre
+        <input type="text" id="gate-nombre" placeholder="Ej: Kevin" maxlength="20" autocomplete="off" />
+      </label>
+      <label>Código de sala
+        <div class="row">
+          <input type="text" id="gate-codigo" placeholder="Ej: MUNDIAL26" maxlength="16" autocomplete="off" />
+          <button type="button" id="btn-generar-codigo" class="ghost" title="Generar código">🎲</button>
+        </div>
+      </label>
+      <button type="button" id="btn-entrar">Entrar / Crear sala</button>
+      <p id="gate-error" class="error" hidden></p>
+    </div>
+  </section>
+
+  <!-- ===== App principal ===== -->
+  <main id="app" class="layout" hidden>
+    <section class="card">
+      <div class="sala-head">
+        <div>
+          <h2>🏠 Sala <span id="sala-codigo"></span></h2>
+          <p class="hint">Tú eres <strong id="mi-nombre"></strong></p>
+        </div>
+        <div class="sala-acciones">
+          <button id="btn-reclamar" class="small" hidden>👑 Reclamar sala</button>
+          <button id="btn-copiar" class="ghost small">📋 Copiar código</button>
+          <button id="btn-salir" class="ghost small">Salir</button>
+        </div>
+      </div>
+
+      <div class="bote-box">
+        <div class="bote-label">
+          <span>💰 Pozo sin acertar</span>
+          <small>Se junta solo cuando nadie acierta el marcador. No es tu premio (eso va en el ranking).</small>
+        </div>
+        <strong id="bote-monto">$ 0</strong>
+      </div>
+
+      <h3>👥 Jugadores conectados</h3>
+      <ul id="lista-miembros" class="lista"></ul>
+
+      <h3>🏆 Ranking de ganancias</h3>
+      <ol id="ranking-ganancias" class="ranking"></ol>
+
+      <h3>📜 Historial de mis apuestas</h3>
+      <ul id="historial" class="historial"></ul>
+    </section>
+
+    <section class="card">
+      <h2>➕ Nuevo partido</h2>
+      <form id="form-partido">
+        <div class="row gap">
+          <label class="grow">Local
+            <input type="text" id="p-local" placeholder="Ej: Colombia" maxlength="24" autocomplete="off" />
+          </label>
+          <label class="grow">Visitante
+            <input type="text" id="p-visitante" placeholder="Ej: Brasil" maxlength="24" autocomplete="off" />
+          </label>
+        </div>
+        <div class="row gap">
+          <label class="grow">Fase
+            <select id="p-fase">
+              <option>Fase de grupos</option>
+              <option>Dieciseisavos</option>
+              <option>Octavos de final</option>
+              <option>Cuartos de final</option>
+              <option>Semifinal</option>
+              <option>Tercer puesto</option>
+              <option>Final</option>
+            </select>
+          </label>
+          <label class="grow">Apuesta por persona
+            <input type="number" id="p-monto" min="0" step="1000" value="10000" />
+          </label>
+        </div>
+        <div class="row gap">
+          <label class="grow">Fecha y hora <span class="opt">(opcional)</span>
+            <input type="text" id="p-fecha" placeholder="Ej: 27 jun, 7:30 p.m. ET" maxlength="40" autocomplete="off" />
+          </label>
+          <label class="grow">Sede <span class="opt">(opcional)</span>
+            <input type="text" id="p-sede" placeholder="Ej: Miami Gardens" maxlength="40" autocomplete="off" />
+          </label>
+        </div>
+        <button type="submit">Crear partido</button>
+      </form>
+      <button type="button" id="btn-fixture" class="ghost full">📅 Cargar fixture Mundial (grupos, 24–27 jun)</button>
+      <button type="button" id="btn-eliminatorias" class="ghost full">🏆 Cargar eliminatorias (placeholders)</button>
+
+      <h2>📋 Partidos</h2>
+      <div id="lista-partidos" class="lista-partidos"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Predice el marcador exacto. Quien acierte se lleva el fondo (se reparte si hay varios). Sin dinero real gestionado por la app.</p>
+  </footer>
+
+  <!-- SDK de Firebase (compat) por CDN -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
